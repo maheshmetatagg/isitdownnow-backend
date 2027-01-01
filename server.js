@@ -2,7 +2,7 @@
  * IsItDownNow.com - REAL BACKEND
  * Run: npm install && npm start  (Port 3001)
  * Deploy FREE on Render.com -> New Web Service -> Node
- * Frontend: set API_URL = https://your-backend.onrender.com
+ * Frontend: set API_URL = https://your-service.onrender.com
  */
 const express = require('express');
 const cors = require('cors');
@@ -31,7 +31,7 @@ let services = [
 ];
 let customServices = [];
 let customCategories = ['Search','Social','Entertainment','Telecom','Shopping','Banking','AI','Other'];
-let customCities = ['India','United States','United Kingdom','Canada','Australia','United Arab Emirates','Singapore','Germany','France','Japan','Pakistan','Bangladesh']; // Now Country list (frontend shows Country)
+let customCities = ['Ahmedabad','Mumbai','Delhi','New York','London','Toronto','Sydney','Dubai','Singapore','Berlin'];
 
 function normalizeUrl(input){
   if(!input) return null;
@@ -68,7 +68,7 @@ async function pingUrl(rawUrl){
   }
 }
 
-app.get('/', (req,res)=> res.json({ ok:true, service:'IsItDownNow Backend', version:'1.0', endpoints:['/api/check?url=','/api/ping-all','/api/services','/api/report','/api/reports'] }));
+app.get('/', (req,res)=> res.json({ ok:true, service:'IsItDownNow', version:'1.0', endpoints:['/api/check?url=','/api/ping-all','/api/services','/api/report','/api/reports'] }));
 app.get('/api/health', (req,res)=> res.json({ ok:true, time: new Date().toISOString() }));
 
 app.get('/api/check', async (req,res)=>{
@@ -147,4 +147,4 @@ app.get('/api/stats/:service', (req,res)=>{
   res.json({ service:name, total24h:last24.length, byCity, byProblem });
 });
 
-app.listen(PORT, ()=> console.log(`IsItDownNow Backend running on http://localhost:${PORT}`));
+app.listen(PORT, ()=> console.log(`IsItDownNow running on http://localhost:${PORT}`));
