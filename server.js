@@ -31,7 +31,7 @@ let services = [
 ];
 let customServices = [];
 let customCategories = ['Search','Social','Entertainment','Telecom','Shopping','Banking','AI','Other'];
-let customCities = ['Ahmedabad','Mumbai','Delhi','New York','London','Toronto','Sydney','Dubai','Singapore','Berlin'];
+let customCities = ['India','United States','United Kingdom','Canada','Australia','United Arab Emirates','Singapore','Germany','France','Japan','Pakistan','Bangladesh']; // Now Country list (frontend shows Country)
 
 function normalizeUrl(input){
   if(!input) return null;
